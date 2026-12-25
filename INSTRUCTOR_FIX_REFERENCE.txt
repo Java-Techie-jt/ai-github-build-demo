@@ -1,0 +1,10 @@
+Fix only after the failed CI is recorded:
+src/main/java/com/javatechie/checkout/CheckoutService.java
+
+OLD:
+return orderAmount.setScale(2, RoundingMode.HALF_UP);
+NEW:
+return orderAmount.subtract(discount).setScale(2, RoundingMode.HALF_UP);
+
+Then run: mvn clean verify (expect BUILD SUCCESS).
+Create PR and inspect checks. Keep this text off screen during the AI-investigation segment.
